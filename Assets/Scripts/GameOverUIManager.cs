@@ -25,18 +25,7 @@ public class GameOverUIManager : MonoBehaviour
         
         highScore = PlayerPrefs.GetInt("HighScore", 0);
     }
-
-    void Start()
-    {
-        if (UIManager.Instance.firstLaunch)
-        {
-            gameOverText.gameObject.SetActive(false);
-            gameObject.SetActive(false);
-            UIManager.Instance.firstLaunch = false;
-            UIManager.Instance.ShowMainMenu();
-        }
-    }
-
+    
     public void ShowFailUI()
     {
         gameOverText.gameObject.SetActive(true);
@@ -62,7 +51,7 @@ public class GameOverUIManager : MonoBehaviour
         highScoreText.text = "HighScore: " + highScore;
         highScoreText.colorGradientPreset = defaultGradient;
         
-        yield return new WaitForSecondsRealtime(1f);
+        yield return new WaitForSecondsRealtime(1f); // 等动画播放完
         while (displayScore < score)
         {
             displayScore++;

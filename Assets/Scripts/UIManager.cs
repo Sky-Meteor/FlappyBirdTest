@@ -6,7 +6,7 @@ public class UIManager : MonoBehaviour
     public static UIManager Instance;
     public GameObject mainMenuButton;
     public TextMeshProUGUI titleText;
-    public bool firstLaunch = true;
+    private bool firstLaunch = true;
     void Awake()
     {
         if (Instance == null)
@@ -17,8 +17,18 @@ public class UIManager : MonoBehaviour
         else
             Destroy(gameObject);
     }
+    void Start()
+    {
+        if (firstLaunch)
+        {
+            GameOverUIManager.Instance.gameOverText.gameObject.SetActive(false);
+            GameOverUIManager.Instance.gameObject.SetActive(false);
+            firstLaunch = false;
+            ShowMainMenu(); // MainMenu只在第一次启动时显示
+        }
+    }
 
-    public void ShowMainMenu()
+    private void ShowMainMenu()
     {
         Time.timeScale = 0;
         mainMenuButton.SetActive(true);

@@ -31,7 +31,7 @@ public class Bird : MonoBehaviour
         GameOverUIManager.Instance.ShowFailUI();
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    private void OnTriggerExit2D(Collider2D other)
     {
         GameOverUIManager.Score += 1;
     }
